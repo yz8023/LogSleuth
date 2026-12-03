@@ -1,0 +1,411 @@
+package io.github.shiaho777.logsleuth.app.ui.crashes
+
+import android.text.format.DateUtils
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.HourglassTop
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import io.github.shiaho777.logsleuth.app.R
+import io.github.shiaho777.logsleuth.app.core.crashes.CrashGroup
+import io.github.shiaho777.logsleuth.app.core.crashes.CrashSort
+import io.github.shiaho777.logsleuth.app.core.logcat.LogLevel
+import io.github.shiaho777.logsleuth.app.data.db.CrashEventEntity
+import io.github.shiaho777.logsleuth.app.ui.components.EmptyState
+import io.github.shiaho777.logsleuth.app.ui.components.LocalAppIconCache
+import io.github.shiaho777.logsleuth.app.ui.components.SearchField
+import io.github.shiaho777.logsleuth.app.ui.components.levelColor
+import io.github.shiaho777.logsleuth.app.ui.components.onColorFor
+import io.github.shiaho777.logsleuth.app.ui.guide.tourTarget
+import io.github.shiaho777.logsleuth.app.ui.theme.InstrumentCard
+import io.github.shiaho777.logsleuth.app.ui.theme.InstrumentTopBar
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CrashesScreen(
+    onBack: () -> Unit,
+    onOpenPackage: (String?) -> Unit,
+    viewModel: CrashesViewModel = hiltViewModel(),
+) {
+    val groups by viewModel.groups.collectAsState()
+    val browser by viewModel.browserState.collectAsState()
+    val pendingDelete by viewModel.pendingDelete.collectAsState()
+    val snackbar = remember { SnackbarHostState() }
+    var sortOpen by remember { mutableStateOf(false) }
+
+    val deletedMessage = stringResource(R.string.crash_deleted_all)
+    val undoLabel = stringResource(R.string.undo)
+
+    LaunchedEffect(pendingDelete) {
+        if (!pendingDelete) return@LaunchedEffect
+        val result = snackbar.showSnackbar(deletedMessage, actionLabel = undoLabel)
+        if (result == SnackbarResult.ActionPerformed) viewModel.undoDelete()
+    }
+
+    Scaffold(
+        topBar = {
+            InstrumentTopBar(
+                title = { Text(stringResource(R.string.crashes_title)) },
+                actions = {
+                    IconButton(onClick = viewModel::toggleReversed) {
+                        Icon(
+                            Icons.Default.SwapVert,
+                            contentDescription = stringResource(R.string.crash_sort_reverse),
+                        )
+                    }
+                    Box {
+                        IconButton(onClick = { sortOpen = true }) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.Sort,
+                                contentDescription = stringResource(R.string.crash_sort),
+                            )
+                        }
+                        DropdownMenu(expanded = sortOpen, onDismissRequest = { sortOpen = false }) {
+                            SortItem(CrashSort.NEWEST, R.string.crash_sort_newest, browser.sort) {
+                                viewModel.setSort(CrashSort.NEWEST)
+                                sortOpen = false
+                            }
+                            SortItem(CrashSort.COUNT, R.string.crash_sort_count, browser.sort) {
+                                viewModel.setSort(CrashSort.COUNT)
+                                sortOpen = false
+                            }
+                            SortItem(CrashSort.NAME, R.string.crash_sort_name, browser.sort) {
+                                viewModel.setSort(CrashSort.NAME)
+                                sortOpen = false
+                            }
+                        }
+                    }
+                },
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
+                .tourTarget("crashesContent").wrapContentSize(Alignment.TopCenter)
+                .widthIn(max = 720.dp).fillMaxSize(),
+        ) {
+            SearchField(
+                query = browser.query,
+                onQueryChange = viewModel::setQuery,
+                label = stringResource(R.string.crash_search),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            if (groups.isEmpty()) {
+                val searching = browser.query.isNotBlank()
+                EmptyState(
+                    text = stringResource(if (searching) R.string.crashes_no_matches else R.string.crashes_empty),
+                    graphic = if (searching) R.drawable.sleuth_search else R.drawable.sleuth_crash,
+                    action = if (searching) {
+                        { TextButton(onClick = { viewModel.setQuery("") }) { Text(stringResource(R.string.clear)) } }
+                    } else {
+                        null
+                    },
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(groups, key = { it.packageName ?: "" }) { group ->
+                        val dismissState = rememberSwipeToDismissBoxState(
+                            confirmValueChange = { it == SwipeToDismissBoxValue.EndToStart },
+                        )
+                        if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
+                            LaunchedEffect(group.packageName) {
+                                viewModel.requestDeletePackage(group.packageName)
+                                dismissState.snapTo(SwipeToDismissBoxValue.Settled)
+                            }
+                        }
+                        SwipeToDismissBox(
+                            state = dismissState,
+                            enableDismissFromStartToEnd = false,
+                            backgroundContent = { SwipeDeleteBackground() },
+                            modifier = Modifier.animateItem(),
+                        ) {
+                            CrashGroupCard(
+                                group = group,
+                                onOpen = { onOpenPackage(group.packageName) },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SortItem(
+    sort: CrashSort,
+    labelRes: Int,
+    selected: CrashSort,
+    onClick: () -> Unit,
+) {
+    DropdownMenuItem(
+        text = {
+            Text(
+                stringResource(labelRes),
+                color = if (selected == sort) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+            )
+        },
+        onClick = onClick,
+    )
+}
+
+@Composable
+private fun CrashGroupCard(
+    group: CrashGroup,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val cache = LocalAppIconCache.current
+    val icon = cache?.iconForPackage(group.packageName)
+    InstrumentCard(
+        onClick = onOpen,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (icon != null) {
+                Image(
+                    bitmap = icon,
+                    contentDescription = stringResource(R.string.crash_app_icon),
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(10.dp)),
+                )
+            } else {
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    modifier = Modifier.size(40.dp),
+                ) {
+                    Icon(
+                        Icons.Default.BugReport,
+                        contentDescription = stringResource(R.string.crash_app_icon),
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(10.dp),
+                    )
+                }
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    group.label.ifBlank { stringResource(R.string.unknown_app) },
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (!group.packageName.isNullOrBlank() && group.packageName != group.label) {
+                    Text(
+                        group.packageName,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    DateUtils.getRelativeTimeSpanString(
+                        group.latestTime,
+                        System.currentTimeMillis(),
+                        DateUtils.MINUTE_IN_MILLIS,
+                    ).toString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.outline,
+                )
+            }
+            Text(
+                stringResource(R.string.crash_group_count, group.count),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
+        }
+    }
+}
+
+/** Red delete hint revealed behind a swiped row — same pattern as Sessions. */
+@Composable
+private fun SwipeDeleteBackground() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(end = 20.dp),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Icon(
+            Icons.Default.Delete,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.error,
+        )
+    }
+}
+
+/** Small colored chip naming the crash type; the card surface stays neutral
+ *  so severity reads from the badge, not from a wall of tinted cards. */
+@Composable
+private fun CrashTypeBadge(label: String, tint: Color) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(tint)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = onColorFor(tint),
+        )
+    }
+}
+
+@Composable
+fun CrashCard(
+    crash: CrashEventEntity,
+    modifier: Modifier = Modifier,
+    showAppName: Boolean = true,
+    onOpen: () -> Unit,
+) {
+    val isAnr = crash.type == "ANR"
+    val typeLabel = crashTypeLabel(crash.type)
+    val severity = when (crash.type) {
+        "NATIVE" -> levelColor(LogLevel.F)
+        "ANR" -> levelColor(LogLevel.W)
+        else -> levelColor(LogLevel.E)
+    }
+    val title = crash.appName?.takeIf { it.isNotBlank() }
+        ?: crash.packageName
+        ?: stringResource(R.string.unknown_app)
+
+    InstrumentCard(onClick = onOpen, modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = severity.copy(alpha = 0.15f),
+                modifier = Modifier.size(40.dp),
+            ) {
+                Icon(
+                    if (isAnr) Icons.Default.HourglassTop else Icons.Default.BugReport,
+                    contentDescription = null,
+                    tint = severity,
+                    modifier = Modifier.padding(10.dp),
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    if (showAppName) title else crash.firstLine.ifBlank { typeLabel },
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = if (showAppName) 1 else 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (showAppName && crash.firstLine.isNotBlank()) {
+                    Text(
+                        crash.firstLine,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                crash.remoteEndpoint?.let {
+                    Text(
+                        stringResource(R.string.log_source_remote, it),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CrashTypeBadge(typeLabel, severity)
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        if (showAppName) {
+                            DateUtils.getRelativeTimeSpanString(
+                                crash.time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS,
+                            ).toString()
+                        } else {
+                            DateUtils.formatDateTime(
+                                LocalContext.current, crash.time,
+                                DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR,
+                            )
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun crashTypeLabel(type: String): String = when (type) {
+    "NATIVE" -> stringResource(R.string.crash_type_native)
+    "ANR" -> stringResource(R.string.crash_type_anr)
+    else -> stringResource(R.string.crash_type_java)
+}

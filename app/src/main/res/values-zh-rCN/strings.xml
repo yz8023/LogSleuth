@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LogSleuth</string>
+
+    <!-- 引导 -->
+    <string name="setup_title">设置日志访问</string>
+    <string name="setup_choose_method">选择一种方式即可</string>
+    <string name="setup_choose_method_desc">授权 LogSleuth 读取本机的系统和应用日志。</string>
+    <string name="setup_method_heading">授权方式</string>
+    <string name="setup_access_ready">日志访问已就绪</string>
+    <string name="setup_shizuku_start_hint">在 Shizuku 中启动服务，然后返回这里。</string>
+    <string name="setup_shizuku_permission_hint">在 Shizuku 的授权弹窗中允许 LogSleuth。</string>
+    <string name="setup_shizuku_open_failed">无法打开 Shizuku，请检查应用或浏览器是否可用。</string>
+    <string name="setup_root_retry_hint">如果设备已 Root，请检查 Root 管理器中的授权设置，再试一次。</string>
+    <string name="setup_adb_ungranted">尚未授予 READ_LOGS</string>
+    <string name="setup_adb_missing">尚未检测到 READ_LOGS 授权。请执行命令后重新检查。</string>
+    <string name="setup_adb_prompt_hint">Android 13 及以上，打开实时日志后请保持 LogSleuth 在前台，并确认系统授权。</string>
+    <string name="setup_command_copied">已复制 ADB 命令</string>
+    <string name="setup_shizuku_title">Shizuku（推荐）</string>
+    <string name="setup_shizuku_desc">Android 11 及以上可用无线调试，无需 Root 或电脑。</string>
+    <string name="setup_shizuku_not_installed">未安装 Shizuku</string>
+    <string name="setup_shizuku_not_running">服务未运行</string>
+    <string name="setup_shizuku_needs_permission">等待授权</string>
+    <string name="setup_shizuku_ready">Shizuku 已就绪</string>
+    <string name="setup_get_shizuku">获取 Shizuku</string>
+    <string name="setup_open_shizuku">打开 Shizuku</string>
+    <string name="setup_grant_shizuku">授权</string>
+    <string name="setup_root_title">Root</string>
+    <string name="setup_root_desc">适用于已使用 Magisk、KernelSU 或 APatch 的设备。</string>
+    <string name="setup_root_grant">使用 Root</string>
+    <string name="setup_root_ready">Root 已就绪</string>
+    <string name="setup_root_denied">Root 被拒绝</string>
+    <string name="setup_root_unknown">尚未请求</string>
+    <string name="setup_root_checking">正在等待 Root 管理器…</string>
+    <string name="setup_adb_title">ADB 授权</string>
+    <string name="setup_adb_desc">打开 USB 调试，将设备连接到电脑，然后在电脑终端执行此命令。如果授权后 LogSleuth 关闭，请重新打开。</string>
+    <string name="setup_copy_command">复制命令</string>
+    <string name="setup_recheck">检查权限</string>
+    <string name="setup_adb_granted">已授予 READ_LOGS</string>
+    <string name="setup_skip">继续，无需日志权限</string>
+    <string name="setup_continue">继续</string>
+
+    <!-- 实时流 -->
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="clear">清空</string>
+    <string name="search_hint">搜索日志…</string>
+    <string name="search_clear">清除搜索</string>
+    <string name="search_pending">正在搜索…</string>
+    <string name="search_no_hits">无匹配项</string>
+    <string name="search_position">%1$d / %2$d</string>
+    <string name="search_position_accessible">第 %1$d 项，共 %2$d 项</string>
+    <string name="record_start">开始录制</string>
+    <string name="record_stop">停止录制</string>
+    <string name="scroll_bottom">回到底部</string>
+    <string name="scroll_top">回到顶部</string>
+    <string name="scrollbar_description">日志滚动条</string>
+    <string name="scrollbar_line_of">第 %1$s 行 / 共 %2$s 行</string>
+    <string name="scrollbar_total">共 %1$s 行</string>
+    <string name="empty_logs">还没有日志。新日志会实时出现在这里。</string>
+    <string name="empty_logs_waiting">正在等待日志。</string>
+    <string name="empty_logs_filtered">没有符合筛选条件的日志</string>
+    <string name="no_access_title">还没有日志访问权限</string>
+    <string name="no_access_action">设置日志权限</string>
+
+    <!-- 过滤器 -->
+    <string name="filters_title">过滤器预设</string>
+    <string name="filters_empty">还没有保存的预设。</string>
+    <string name="filter_add">新建预设</string>
+    <string name="filter_edit">编辑预设</string>
+    <string name="filter_rules_help">规则如何生效</string>
+    <string name="filter_toggle_named">启用规则 %1$s</string>
+    <string name="filter_rule_settings">预设设置</string>
+    <string name="filter_match_scope">日志范围</string>
+    <string name="filter_match_content">消息与标签</string>
+    <string name="filter_match_process">进程标识</string>
+    <string name="filter_unfilled_hint">留空的字段不参与匹配。</string>
+    <string name="scope_every_app">全部日志</string>
+    <string name="scope_confirm_count">%1$s（%2$d 行）</string>
+    <string name="filter_query">包含(Tag 或消息)</string>
+    <string name="filter_tag">Tag</string>
+    <string name="filter_tag_exact">精确匹配 Tag</string>
+    <string name="filter_expand">更多过滤条件</string>
+    <string name="filter_levels">日志级别</string>
+    <string name="filter_levels_all">全部级别</string>
+    <string name="filter_empty_fields">空字段在匹配时会被忽略。在 Tag 字段输入 (empty) 可专门筛选没有 Tag 的日志。</string>
+    <string name="filter_regex_invalid">正则表达式无效</string>
+    <string name="filter_query_multi_hint">用空格分隔多个关键词——日志行需同时包含它们。</string>
+    <string name="filter_tag_empty_hint">输入 (empty) 可只匹配没有 Tag 的日志。</string>
+    <string name="filter_level_on">已选</string>
+    <string name="filter_exclude">排除</string>
+    <string name="filter_regex">使用正则表达式</string>
+    <string name="filter_save_preset">保存为预设</string>
+    <string name="filter_preset_name">预设名称</string>
+    <string name="app_filter_all">全部应用</string>
+    <string name="app_filter_title">按应用过滤</string>
+    <string name="level_verbose">Verbose</string>
+    <string name="level_debug">Debug</string>
+    <string name="level_info">Info</string>
+    <string name="level_warn">Warn</string>
+    <string name="level_error">Error</string>
+    <string name="level_fatal">Fatal</string>
+    <string name="level_assert">Assert</string>
+
+    <!-- 会话 -->
+    <string name="sessions_title">日志会话</string>
+    <string name="sessions_empty">暂无已保存的会话</string>
+    <string name="session_file_missing">该会话的日志文件已丢失。</string>
+    <string name="tab_logs">日志 (%1$d)</string>
+    <string name="tab_crashes">崩溃 (%1$d)</string>
+    <string name="tab_bookmarks">书签 (%1$d)</string>
+    <string name="share_logs">分享日志</string>
+    <string name="export_format_prompt">选择导出格式。ZIP 会附带设备信息。</string>
+    <string name="bookmarks_empty">此会话没有书签。</string>
+
+    <!-- 崩溃 -->
+    <string name="crashes_title">崩溃与 ANR</string>
+    <string name="crashes_empty">暂无崩溃或 ANR 记录</string>
+    <string name="unknown_app">未知应用</string>
+    <string name="copy">复制</string>
+    <string name="close">关闭</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_crash_type">事件类型</string>
+    <string name="settings_group_crash_alerts">提醒方式</string>
+    <string name="settings_group_recording_controls">录制控件</string>
+    <string name="settings_group_appearance_language">外观与语言</string>
+    <string name="settings_group_updates">应用更新</string>
+    <string name="settings_mcp_service">本机服务</string>
+    <string name="settings_mcp_pairing">Termux 配对</string>
+    <string name="settings_log_preview">示例日志</string>
+    <string name="settings_log_preview_message">开始采集日志</string>
+    <string name="settings_invalid_pattern">格式无效，将使用默认格式。</string>
+    <string name="settings_remote_port_invalid">请输入 1 到 65535 之间的端口号。</string>
+    <string name="settings_automation_rule_enabled">启用规则 %1$s</string>
+    <string name="settings_automation_setup">设置接收应用</string>
+    <string name="language_english">English</string>
+    <string name="language_simplified_chinese">简体中文</string>
+    <string name="settings_group_diagnostics">日志与诊断</string>
+    <string name="settings_group_integrations">集成</string>
+    <string name="settings_group_app">应用</string>
+    <string name="settings_section_preferences">应用偏好</string>
+    <string name="settings_stream_summary">缓冲区、显示字段与搜索</string>
+    <string name="settings_recording_summary">录制上限、悬浮控件与 ZIP 选项</string>
+    <string name="settings_crashes_summary">保存、通知与后台监听</string>
+    <string name="settings_automation_summary">Tasker、MacroDroid 等应用的日志规则</string>
+    <string name="settings_mcp_summary">连接同一设备上的 Termux Agent</string>
+    <string name="settings_preferences_summary">主题、语言与重置</string>
+    <string name="settings_about_summary">版本更新、使用引导与社区</string>
+    <string name="settings_group_stream_capture">实时采集</string>
+    <string name="settings_group_log_appearance">日志外观</string>
+    <string name="settings_group_timestamps">时间戳</string>
+    <string name="settings_group_search">搜索</string>
+    <string name="settings_group_export">ZIP 导出</string>
+    <string name="settings_group_crash_policy">保存与通知</string>
+    <string name="settings_group_crash_behavior">后台监听与启动</string>
+    <string name="settings_crash_blacklist_empty">当前没有忽略任何应用的崩溃。</string>
+    <string name="settings_group_help">使用帮助</string>
+    <string name="settings_group_community">社区与项目</string>
+    <string name="settings_percent_value">%1$d%%</string>
+    <string name="settings_section_access">日志来源</string>
+    <string name="settings_section_stream">日志流与显示</string>
+    <string name="settings_section_recording">录制与导出</string>
+    <string name="settings_section_crashes">崩溃检测</string>
+    <string name="settings_section_updates">更新与社区</string>
+    <string name="settings_access">日志访问权限</string>
+    <string name="settings_access_shizuku">已通过 Shizuku 连接</string>
+    <string name="settings_access_adb">已通过 ADB 授权(READ_LOGS)</string>
+    <string name="settings_access_root">已通过 Root 连接</string>
+    <string name="settings_access_mode">优先使用</string>
+    <string name="settings_access_mode_desc">自动顺序是 Shizuku,然后 Root,然后 ADB 授权。选中的路径没授权时,会落到下一条可用的。</string>
+    <string name="settings_root">使用 Root</string>
+    <string name="settings_root_desc">会向 Root 管理器请求授权。保持关闭时,没 Root 的手机不会弹出对话框。</string>
+    <string name="access_mode_auto">自动</string>
+    <string name="access_mode_shizuku">Shizuku</string>
+    <string name="access_mode_root">Root</string>
+    <string name="access_mode_adb">ADB</string>
+    <string name="settings_access_open">打开设置向导</string>
+    <string name="settings_buffer_size">缓冲区大小</string>
+    <string name="settings_buffer_size_value">%1$d 条</string>
+    <string name="settings_recording_limits">录制上限</string>
+    <string name="settings_recording_max">录制大小上限</string>
+    <string name="settings_recording_max_value">%1$d MB</string>
+    <string name="settings_recording_hours">录制时长上限</string>
+    <string name="settings_recording_hours_value">%1$d 小时</string>
+    <string name="settings_recording_hours_unlimited">不限时长</string>
+    <string name="settings_crash_notifications">崩溃通知</string>
+    <string name="settings_crash_save">保存</string>
+    <string name="settings_crash_notify">通知</string>
+    <string name="settings_crash_java">Java</string>
+    <string name="settings_crash_native">原生</string>
+    <string name="settings_crash_anr">ANR</string>
+    <string name="settings_bubble">悬浮控件</string>
+    <string name="settings_bubble_desc">在其他应用上显示录制、书签与隐藏控件。需要悬浮窗权限。</string>
+    <string name="bubble_controls">悬浮控件</string>
+    <string name="bubble_hide">隐藏悬浮控件</string>
+    <string name="settings_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_language">语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="settings_log_text_size">日志字号</string>
+    <string name="text_size_compact">紧凑</string>
+    <string name="text_size_default">默认</string>
+    <string name="text_size_comfortable">舒适</string>
+    <string name="undo">撤销</string>
+    <string name="session_deleted">会话已删除</string>
+    <string name="session_delete_failed">无法删除日志文件——会话已保留</string>
+    <string name="session_recording_live">录制中</string>
+    <string name="lines_count">%1$d 行</string>
+    <string name="unit_kb">%1$d KB</string>
+    <string name="duration_sec">%1$d 秒</string>
+    <string name="duration_min_sec">%1$d 分 %2$d 秒</string>
+    <string name="crash_deleted">崩溃事件已删除</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_version">%1$s · Apache-2.0</string>
+
+    <!-- 通知与服务 -->
+    <string name="notif_channel_recording">录制</string>
+    <string name="notif_channel_crashes">崩溃与 ANR</string>
+    <string name="notif_recording_title">正在录制日志</string>
+    <string name="notif_recording_text">已捕获 %1$d 行</string>
+    <string name="notif_recording_limit_title">录制已停止</string>
+    <string name="notif_recording_limit_text">已达到大小上限(%1$d MB)</string>
+    <string name="notif_recording_timeout_text">已达到时长上限(%1$d 小时)</string>
+    <string name="notif_recording_write_error_text">无法写入日志文件(存储空间已满?)，录制已停止。</string>
+    <string name="notif_action_stop">停止</string>
+    <string name="notif_action_bookmark">书签</string>
+    <string name="notif_crash_title">崩溃:%1$s</string>
+    <string name="notif_native_title">原生崩溃:%1$s</string>
+    <string name="notif_anr_title">ANR:%1$s</string>
+    <string name="tile_record">录制日志</string>
+    <string name="tile_recording">录制中 · %1$d</string>
+    <string name="bookmark">书签</string>
+    <string name="bookmark_added">已添加书签</string>
+    <string name="not_recording">未在录制,请先点录制按钮</string>
+    <string name="recording_start_failed">无法开始录制——请检查日志读取权限</string>
+
+    <!-- 通用 -->
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+
+    <!-- 底部导航 -->
+    <string name="nav_stream">日志</string>
+    <string name="nav_sessions">会话</string>
+    <string name="nav_crashes">崩溃</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 录制横幅 -->
+    <string name="recording_banner">录制中 · %1$d 行</string>
+    <string name="recording_banner_stop">停止</string>
+
+    <!-- 引擎状态 -->
+    <string name="stream_record">录制</string>
+    <string name="stream_snapshot">快照</string>
+    <string name="stream_access_needed">需要日志权限</string>
+    <string name="stream_pause_recording">暂停录制</string>
+    <string name="stream_resume_recording">继续录制</string>
+    <string name="stream_stop_recording">结束录制</string>
+    <string name="crashes_no_matches">没有符合搜索条件的崩溃或 ANR</string>
+    <string name="engine_streaming">采集中</string>
+    <string name="engine_connecting">连接中…</string>
+    <string name="engine_stopped">已停止</string>
+    <string name="engine_error">流出错</string>
+    <string name="stream_error_detail">流出错：%1$s</string>
+
+    <!-- 日志详情 -->
+    <string name="entry_detail">日志详情</string>
+    <string name="copy_message">复制消息</string>
+    <string name="copy_raw">复制原始行</string>
+    <string name="copied">已复制</string>
+    <string name="copy_too_large_saved">文本超出剪贴板容量——已改为保存成会话</string>
+    <string name="copy_truncated">已复制开头部分——文本超出剪贴板容量</string>
+    <string name="selected_count">已选 %1$d 行</string>
+    <string name="a11y_extend_selection">扩展选区</string>
+
+    <!-- 导入 -->
+    <string name="import_logs">导入</string>
+    <string name="import_success">已导入为新会话</string>
+    <string name="import_failed">无法导入此文件</string>
+    <string name="share_failed">分享失败——导出出错</string>
+    <string name="save_failed">无法保存文件</string>
+
+    <!-- 上报向导 -->
+    <string name="nav_report">上报</string>
+    <string name="report_step1_title">选择要录制的应用</string>
+    <string name="report_step2_title">复现问题</string>
+    <string name="report_search_apps">搜索应用…</string>
+    <string name="report_start_recording">开始录制</string>
+    <string name="report_stop_share">完成录制</string>
+    <string name="report_recording_active">录制中 · %1$d 行</string>
+    <string name="report_crash_caught">已捕获 %1$s 的崩溃</string>
+    <string name="report_keep">在会话中查看</string>
+    <string name="report_back">上一步</string>
+    <string name="report_next">下一步</string>
+    <string name="step_counter">第 %1$d / 3 步</string>
+
+    <!-- 录制完成提示 -->
+    <string name="recording_saved">录制已保存</string>
+    <string name="recording_saved_lines">已捕获 %1$d 行</string>
+    <string name="recording_saved_lines_context">已捕获 %1$d 行（含 %2$d 条录制前缓冲）</string>
+    <string name="share_now">立即分享</string>
+    <string name="later">稍后</string>
+
+    <!-- 暂停横幅 -->
+    <string name="paused_banner">已暂停 · 有 %1$d 行新日志</string>
+    <string name="paused_resume">继续</string>
+
+    <!-- 崩溃分享 -->
+    <string name="crash_share">分享</string>
+
+    <!-- 引导下一步 -->
+    <!-- 清理 / 保存范围选择 -->
+    <string name="clear_logs_title">清理日志</string>
+    <string name="save_session_title">保存到会话</string>
+    <string name="save_to_session">保存到会话</string>
+    <string name="snapshot_saved">会话已保存</string>
+    <string name="scope_all">全部（%1$d 行）</string>
+    <string name="scope_per_app">按应用</string>
+    <string name="scope_lines">%1$d 行</string>
+    <string name="scope_errors">%1$d 条错误</string>
+    <string name="scope_warns">%1$d 条警告</string>
+    <string name="scope_empty">暂无日志</string>
+    <string name="scope_loading">统计中…</string>
+    <string name="scope_unattributed">未归属</string>
+
+    <!-- 引导浮层（在真实界面上逐步高亮） -->
+    <string name="tour_skip">跳过</string>
+    <string name="tour_next">下一步</string>
+    <string name="tour_done">完成</string>
+    <string name="tour_intro_title">欢迎使用 LogSleuth</string>
+    <string name="tour_intro_desc">快速上手实时日志流——点击任意位置进入下一步。</string>
+    <string name="tour_filter_title">过滤栏</string>
+    <string name="tour_filter_desc">按级别、应用或预设收窄日志流。点下一步看它会自己展开。</string>
+    <string name="tour_fields_title">详细过滤</string>
+    <string name="tour_fields_desc">过滤栏刚刚自己展开了——关键词、tag、排除、正则开关，还能把组合存成预设。</string>
+    <string name="tour_engine_title">引擎状态</string>
+    <string name="tour_engine_desc">这里显示日志来源和连接状态。日志流断开后，LogSleuth 会自动尝试重新连接。</string>
+    <string name="tour_pause_title">暂停</string>
+    <string name="tour_pause_desc">看——流刚刚被暂停了：画面定格方便细读，新日志仍在后台继续缓冲。</string>
+    <string name="tour_paused_title">暂停期间</string>
+    <string name="tour_paused_desc">这条横幅会累计后台仍在到达的行数。点恢复（或进入下一步）即可瞬间追平。</string>
+    <string name="tour_search_title">搜索</string>
+    <string name="tour_search_desc">搜索栏刚刚被打开：输入关键词后可用上一条/下一条在整个缓冲区中跳转。</string>
+    <string name="tour_bubble_title">悬浮球</string>
+    <string name="tour_bubble_desc">在其他应用里也能盯着崩溃——全局悬浮球会实时提示。</string>
+    <string name="tour_scope_title">清理与保存</string>
+    <string name="tour_scope_desc">在这里把日志保存为会话，或在更多菜单中清空缓冲区。两种操作都可以指定应用范围。</string>
+    <string name="tour_scope_demo_desc">可以选择全部日志，也可以按应用勾选。范围选择器会显示每个应用的日志统计。</string>
+    <string name="tour_scope_demo_caption">使用引导 %1$d/%2$d · 演示中——点按弹窗外部继续</string>
+    <string name="tour_select_title">多选模式</string>
+    <string name="tour_select_desc">长按刚刚触发了多选——行首出现勾选框，底部这条操作栏可复制或取消。点按行可展开全文。</string>
+    <string name="tour_fab_title">跳转按钮</string>
+    <string name="tour_fab_desc">列表刚刚向上滚了一屏：↓ 回到实时底部，↑ 跳到缓冲区最老的一行。</string>
+    <string name="tour_sessions_title">会话</string>
+    <string name="tour_sessions_desc">所有录制和保存的快照都在这里——点开即可回放，滑动可删除。</string>
+    <string name="tour_report_title">报告</string>
+    <string name="tour_report_desc">选择应用，在录制时复现问题，然后预览并分享采集的日志。</string>
+    <string name="tour_crashes_title">崩溃</string>
+    <string name="tour_crashes_desc">选择应用查看事件记录，再打开一次崩溃或 ANR，阅读事件日志和前后文。</string>
+    <string name="tour_settings_title">设置</string>
+    <string name="tour_settings_desc">按分类查找日志来源、录制上限、崩溃通知和应用偏好。</string>
+    <string name="tour_done_title">上手完成</string>
+    <string name="tour_done_desc">随时可在 设置 → 关于 中重看本引导。祝捉虫愉快！</string>
+    <string name="settings_replay_guide">重看使用引导</string>
+
+    <!-- Reset to defaults -->
+    <string name="settings_reset">重置设置</string>
+    <string name="settings_reset_desc">把所有偏好恢复为默认值。已完成引导和后台崩溃监看保持不变。</string>
+    <string name="settings_reset_action">恢复默认设置</string>
+    <string name="settings_reset_confirm">外观、过滤、录制上限、崩溃规则和忽略列表都会回到默认值。已保存的会话、已记录的崩溃和导入的日志不受影响。</string>
+
+    <!-- Community / QQ group card -->
+    <string name="settings_qq_group">QQ 群</string>
+    <string name="settings_qq_group_number">1127256026</string>
+    <string name="settings_qq_group_desc">有问题、有想法，或者只是想聊聊日志，都欢迎进来。</string>
+    <string name="settings_qq_group_join">点击加入群聊</string>
+    <string name="settings_bilibili">哔哩哔哩</string>
+    <string name="settings_bilibili_handle">space.bilibili.com/2127032909</string>
+
+    <!-- GitHub / update card -->
+    <string name="update_card_title">GitHub 开源仓库</string>
+    <string name="update_card_subtitle">shiaho777/LogSleuth · Apache License 2.0</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_checking">正在检查…</string>
+    <string name="update_up_to_date">已是最新版本</string>
+    <string name="update_failed">检查失败 — %1$s</string>
+    <string name="update_available">发现新版本：%1$s</string>
+    <string name="update_no_apk">该版本没有 APK 附件——请前往 GitHub 获取</string>
+    <string name="update_download">下载</string>
+    <string name="update_pause">暂停</string>
+    <string name="update_resume">继续</string>
+    <string name="update_cancel">取消</string>
+    <string name="update_install">安装 %1$s</string>
+    <string name="update_progress">%1$s / %2$s · %3$s</string>
+    <string name="update_status_paused">已暂停</string>
+    <string name="update_status_done">已完成</string>
+    <string name="update_status_failed">失败</string>
+    <string name="update_error_http">下载失败——服务器返回 %1$d</string>
+    <string name="update_error_incomplete">下载不完整——请重试</string>
+    <string name="update_error_stalled">下载已停止响应——请检查网络</string>
+    <string name="update_error_io">下载失败——%1$s</string>
+    <string name="update_error_finalize">无法完成下载文件</string>
+    <string name="update_history">历史版本</string>
+
+    <!-- Stackable filters -->
+    <string name="filter_manage">规则</string>
+    <string name="filter_rule_chip">%1$s · %2$s</string>
+    <string name="filter_rule_off">关闭「%1$s」</string>
+    <string name="filter_rules_clear">关掉这些规则</string>
+    <string name="filter_stack_hint">已启用的规则与当前筛选一起生效。有启用的包含规则时，一条日志至少要匹配其中一条。匹配任一排除规则的日志会被隐藏。</string>
+    <string name="filter_including">包含</string>
+    <string name="filter_excluding">排除</string>
+    <string name="filter_enabled">启用</string>
+    <string name="filter_pid">PID</string>
+    <string name="filter_tid">TID</string>
+    <string name="filter_uid">UID</string>
+    <string name="filter_export">导出</string>
+    <string name="filter_import">导入</string>
+    <string name="filter_import_failed">无法读取这份过滤规则文件</string>
+    <string name="filter_import_ok">已导入 %1$d 条规则</string>
+    <string name="filter_saved_from_line">已为这一行保存一条包含规则</string>
+    <string name="filter_from_line">创建筛选</string>
+    <string name="selection_save">保存</string>
+
+    <!-- Recording pause -->
+    <string name="recording_banner_paused">录制已暂停 · %1$d 行</string>
+    <string name="notif_recording_paused">录制已暂停</string>
+    <string name="notif_action_pause">暂停</string>
+    <string name="notif_action_resume">继续</string>
+
+    <!-- Crash blacklist and boot watch -->
+    <string name="crash_ignore">忽略此应用</string>
+    <string name="crash_unignore">取消忽略</string>
+    <string name="crash_ignored">将忽略 %1$s 的崩溃</string>
+    <string name="crash_unignored">将重新记录 %1$s 的崩溃</string>
+    <string name="settings_crash_blacklist">已忽略的应用</string>
+    <string name="settings_crash_blacklist_desc">这些包名的崩溃和 ANR 会被丢掉。</string>
+    <string name="settings_watch_boot">后台监听崩溃</string>
+    <string name="settings_watch_boot_desc">在后台及开机后继续捕获崩溃。Android 13 及以上仅通过 ADB 授权时，返回 LogSleuth 后才会开始采集。</string>
+    <string name="settings_watch_blocked">系统拒绝了后台监看的启动，目前处于暂停状态。重新打开一次 LogSleuth，或把开关关掉再打开，即可恢复。</string>
+    <string name="notif_channel_watch">崩溃监听</string>
+    <string name="notif_watch_title">正在监听崩溃</string>
+    <string name="notif_watch_text">LogSleuth 在后台听着日志</string>
+
+    <!-- Log columns -->
+    <string name="settings_columns">日志列</string>
+    <string name="settings_col_date">日期</string>
+    <string name="settings_col_time">时间</string>
+    <string name="settings_col_uid">UID</string>
+    <string name="settings_col_pid">PID</string>
+    <string name="settings_col_tid">TID</string>
+    <string name="settings_col_tag">Tag</string>
+    <string name="settings_col_package">应用</string>
+    <string name="settings_time_format">时间显示样式</string>
+    <string name="time_format_clock">时钟</string>
+    <string name="time_format_datetime">日期和时间</string>
+    <string name="time_format_epoch">时间戳</string>
+
+    <string name="crash_copied">已复制崩溃信息</string>
+    <string name="crash_type_java">Java 崩溃</string>
+    <string name="crash_type_native">原生崩溃</string>
+    <string name="crash_type_anr">ANR</string>
+    <string name="notif_channel_crash_app">%1$s · %2$s</string>
+    <string name="settings_live_only">启动时不加载旧日志</string>
+    <string name="settings_live_only_desc">下次重新开始读取时只跟上新行。中途重连仍会从断开的地方续上。</string>
+    <string name="settings_collect_java">保存 Java 崩溃</string>
+    <string name="settings_collect_native">保存原生崩溃</string>
+    <string name="settings_collect_anr">保存 ANR</string>
+    <string name="settings_notify_java">Java 崩溃通知</string>
+    <string name="settings_notify_native">原生崩溃通知</string>
+    <string name="settings_notify_anr">ANR 通知</string>
+    <string name="settings_separate_channels">按应用分开通知渠道</string>
+    <string name="settings_separate_channels_desc">每种崩溃、每个应用各有一条渠道，可以在系统设置里关掉某一个，记录仍会留下。</string>
+    <string name="settings_logs_expanded">显示完整日志行</string>
+    <string name="settings_search_case">搜索区分大小写</string>
+    <string name="stream_adb_needs_foreground">正在等 LogSleuth 回到前台。Android 13 及以后，ADB 授权不能在后台启动 logcat，否则系统会直接拒绝并记住大约一分钟，确认框也就不会再出现。</string>
+    <string name="engine_adb_waiting">等待前台</string>
+    <string name="crash_search">搜索崩溃</string>
+    <string name="crash_sort">排序</string>
+    <string name="crash_sort_newest">最新</string>
+    <string name="crash_sort_count">数量</string>
+    <string name="crash_sort_name">名称</string>
+    <string name="crash_sort_reverse">倒序</string>
+    <string name="crash_group_count">%1$d</string>
+    <string name="crash_deleted_all">已删除这个应用的崩溃</string>
+    <string name="crash_open_channel">通知设置</string>
+    <string name="crash_context_heading">附近的日志</string>
+    <string name="crash_version">%1$s (%2$d)</string>
+    <string name="crash_version_name">版本 %1$s</string>
+    <string name="session_rename">重命名</string>
+    <string name="session_rename_hint">会话名称</string>
+    <string name="crash_details_title">崩溃</string>
+    <string name="crash_wrap">自动换行</string>
+    <string name="crash_open_app">应用信息</string>
+    <string name="crash_app_icon">应用图标</string>
+    <string name="select_all">全选</string>
+    <string name="extended_copy">扩展复制</string>
+    <string name="save_to">保存到文件</string>
+    <string name="settings_date_pattern">自定义日期格式</string>
+    <string name="settings_time_pattern">自定义时间格式</string>
+    <string name="settings_open_crashes_startup">启动时打开崩溃页</string>
+    <string name="settings_include_device_zip">ZIP 导出包含设备信息</string>
+    <string name="settings_include_app_zip">崩溃 ZIP 包含应用信息</string>
+    <string name="search_case_sensitive">区分大小写</string>
+    <string name="search_prev">上一个匹配</string>
+    <string name="search_next">下一个匹配</string>
+    <string name="navigate_back">返回</string>
+    <string name="crash_export_zip">保存为 ZIP 压缩包</string>
+    <string name="crash_export_text">保存为文本文件</string>
+    <string name="restart_logging">重新读取日志</string>
+    <string name="more">更多</string>
+
+    <!-- Automation broadcasts -->
+    <string name="settings_section_automation">自动化</string>
+    <string name="settings_automation">广播匹配的日志</string>
+    <string name="settings_automation_desc">把匹配的日志行发送到你选定的自动化应用（Tasker、MacroDroid 等）。开启后在后台运行。</string>
+    <string name="settings_automation_manage">管理自动化规则</string>
+    <string name="automation_title">自动化规则</string>
+    <string name="automation_intro">日志行匹配规则时，LogSleuth 会把它广播给你选定的目标应用——不会发给其他任何应用。在 Tasker 中新建配置，事件选"收到 Intent"，动作填规则的动作名；附带参数包括 message、tag、level、package、pid、tid、uid、time 和 raw。</string>
+    <string name="automation_empty">还没有规则。添加一条，把匹配的日志行广播给 Tasker、MacroDroid 或其他自动化应用。</string>
+    <string name="automation_add">添加规则</string>
+    <string name="automation_edit">编辑规则</string>
+    <string name="automation_unnamed">未命名规则</string>
+    <string name="automation_name">规则名称</string>
+    <string name="automation_source_any">来源应用：任意</string>
+    <string name="automation_target_pick">选择目标应用（必选）</string>
+    <string name="automation_target_hint">广播只发给这个应用。请选择你的自动化应用（如 Tasker 或 MacroDroid）。</string>
+    <string name="automation_action">广播动作</string>
+    <string name="automation_cooldown">冷却时间（秒）</string>
+    <string name="automation_cooldown_hint">同一规则两次广播的最小间隔；0 表示不限制。</string>
+    <string name="notif_channel_automation">自动化</string>
+    <string name="notif_automation_title">自动化运行中</string>
+    <string name="notif_automation_text">正在把匹配的日志行广播给你的自动化应用</string>
+
+    <!-- Remote device over wireless ADB -->
+    <string name="access_mode_remote">远程设备（无线 ADB）</string>
+    <string name="settings_access_remote">通过无线 ADB 读取远程设备</string>
+    <string name="remote_title">远程设备</string>
+    <string name="remote_desc">通过无线 ADB 读取第二台设备（电视、备用手机）的日志。先在那台设备上开启无线调试，再在这里填入它的地址。</string>
+    <string name="remote_host">主机 / IP</string>
+    <string name="remote_port">端口</string>
+    <string name="remote_test">测试连接</string>
+    <string name="remote_connecting">连接中…</string>
+    <string name="remote_disconnect">断开</string>
+    <string name="remote_status_idle">未连接</string>
+    <string name="remote_status_connecting">连接中——请留意远程设备屏幕上的允许调试弹窗</string>
+    <string name="remote_status_ready">已连接——在上方选择"远程设备"即可读取它的日志</string>
+    <string name="remote_status_failed">失败：%1$s</string>
+    <string name="remote_allow_hint">远程设备可能弹出"允许 USB 调试吗？"对话框——请在那台设备上点允许（勾选"一律允许"下次就不再弹）。Android 11+ 的配对码方式可先用电脑执行一次 adb pair，或把本应用的密钥加入该设备的信任列表。</string>
+
+    <string name="log_source_remote">远程设备：%1$s</string>
+    <string name="log_source_remote_unknown">远程设备（地址未知）</string>
+    <string name="log_source_local_fallback">远程设备不可用 · 正在显示本机日志</string>
+    <string name="log_source_remote_unavailable">远程设备不可用</string>
+    <string name="recording_source_changed">日志来源已切换，录制已结束。</string>
+    <string name="recording_gap_count">缺失日志条数：%1$d</string>
+    <string name="welcome_example">打开示例报告</string>
+    <string name="welcome_import">导入日志文件</string>
+    <string name="welcome_capture">采集设备日志</string>
+    <string name="welcome_saved_sessions">查看已保存的会话</string>
+    <string name="welcome_opening">正在读取日志…</string>
+    <string name="example_report_name">示例报告 · 结账崩溃</string>
+    <string name="example_report_bookmark">点击支付</string>
+    <string name="example_report_notice">示例报告 · 使用虚构数据</string>
+    <string name="example_report_error">无法打开示例报告</string>
+    <string name="settings_notifications_permission_desc">允许 Android 通知后才能收到崩溃提醒。崩溃记录按下方选项保存。</string>
+    <string name="settings_system_notifications">打开系统通知设置</string>
+    <string name="welcome_quick_start">快速开始</string>
+    <string name="report_access_required">录制需要日志权限</string>
+    <string name="report_other_recording">已有录制正在进行</string>
+    <string name="report_open_recording">查看当前录制</string>
+    <string name="report_no_apps">此设备上没有可供选择的应用。</string>
+    <string name="report_no_matches">没有符合搜索条件的应用。</string>
+    <string name="report_starting">正在启动录制…</string>
+    <string name="report_finishing">正在保存录制…</string>
+    <string name="report_recording_failed">无法完成报告录制，请重试。</string>
+    <string name="report_stop_failed">无法停止录制，请重试。</string>
+    <string name="report_captured_lines">已采集 %1$d 行日志</string>
+    <string name="report_preview">预览日志</string>
+    <string name="report_share_zip">分享 ZIP</string>
+    <string name="report_share_txt">分享 TXT</string>
+    <string name="report_exporting">正在准备导出…</string>
+    <string name="sessions_search">搜索会话</string>
+    <string name="sessions_no_matches">没有符合搜索条件的会话。</string>
+    <string name="bookmark_jump">跳到附近的日志</string>
+    <string name="bookmark_unavailable">当前没有可定位到此书签的带时间日志。</string>
+    <string name="report_open_target">打开目标应用</string>
+    <string name="report_open_target_failed">无法打开目标应用，可以手动切换过去。</string>
+    <string name="report_phase_app">应用</string>
+    <string name="report_phase_record">录制</string>
+    <string name="report_phase_report">报告</string>
+    <string name="report_reproduce_on_device">请在已连接的设备上复现问题。</string>
+    <string name="entry_message">消息</string>
+    <string name="entry_raw">原始日志</string>
+    <string name="sessions_category_all">全部</string>
+    <string name="sessions_category_captured">录制与快照</string>
+    <string name="sessions_category_imported">已导入</string>
+    <string name="sessions_category_example">示例</string>
+    <string name="filter_include_short">包含</string>
+    <string name="filter_field_value">%1$s · %2$s</string>
+    <string name="filter_clear_field">清除 %1$s 筛选，%2$s</string>
+    <string name="filter_state_expanded">已展开</string>
+    <string name="filter_state_collapsed">已收起</string>
+    <string name="filter_clear_active">重置当前筛选</string>
+    <string name="mcp_title">本地 MCP</string>
+    <string name="mcp_open">管理本地 MCP</string>
+    <string name="mcp_description">让这台手机上的 Termux Agent 连接 LogSleuth。配对后，Agent 可以读取设备日志并更改应用数据和设置。</string>
+    <string name="mcp_start">启用 MCP</string>
+    <string name="mcp_stop">停止 MCP</string>
+    <string name="mcp_off">MCP 已关闭</string>
+    <string name="mcp_starting">正在启动 MCP…</string>
+    <string name="mcp_running">MCP 可在本机连接</string>
+    <string name="mcp_failed">无法启动 MCP。请检查端口 47137 是否被其他应用占用，然后重试。</string>
+    <string name="mcp_paired">Termux 桥接已配对</string>
+    <string name="mcp_unpaired">配对 Termux 桥接以连接</string>
+    <string name="mcp_pair">生成配对串</string>
+    <string name="mcp_pair_help">在 Termux 中运行 logsleuth-mcp pair，然后粘贴配对串。配对串两分钟内有效。</string>
+    <string name="mcp_copy">复制配对串</string>
+    <string name="mcp_revoke">撤销配对</string>
+    <string name="mcp_active_calls">正在处理 %1$d 个请求</string>
+    <string name="mcp_notification_recording">MCP 可连接，录制正在进行</string>
+    <string name="welcome_sample_preview">从最后一次点击追查结账时的崩溃。</string>
+    <string name="tour_progress">第 %1$d 步，共 %2$d 步</string>
+    <string name="crash_event_log">事件日志</string>
+    <string name="crash_history">事件记录</string>
+    <string name="automation_match">匹配日志</string>
+    <string name="automation_delivery">发送广播</string>
+    <string name="automation_receiver">接收应用</string>
+    <string name="automation_source">来源应用</string>
+    <string name="crash_delete_all">删除此应用的全部事件</string>
+    <string name="crash_search_log">搜索事件日志</string>
+</resources>

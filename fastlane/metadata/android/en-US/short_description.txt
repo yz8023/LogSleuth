@@ -1,0 +1,1 @@
+Logcat viewer and logging SDK. Shizuku, root, or ADB.
