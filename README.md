@@ -19,6 +19,8 @@
 
 LogSleuth runs on **Android 8.0 (API 26) and newer**. For a regular installation, download the `LogSleuth-*.APK` asset from [GitHub Releases](https://github.com/shiaho777/LogSleuth/releases/latest).
 
+See [what changed in 0.5.0](docs/releases/v0.5.0.md), including how to migrate an existing Termux MCP client.
+
 ## Screenshots
 
 Select any screenshot to see it at full size.
@@ -68,7 +70,7 @@ For more detail, see [filters and presets](docs/guide/filters.md) and [recording
 
 ## Local MCP
 
-An Agent running in Termux on the same Android phone can operate LogSleuth through MCP. Enable it in **Settings → Local MCP**, pair the local bridge, and ask the Agent to record, query logs with line references, or export a ZIP. [Install and pair the Termux bridge](docs/guide/local-mcp.md)
+Start the local port in **Settings → Local MCP** and copy the connection URL into a Streamable HTTP client on the same phone. Its Agent can record logs, cite individual lines, and export reports. [Connect a local MCP client](docs/guide/local-mcp.md)
 
 ## Embedding the SDK
 
@@ -83,7 +85,7 @@ maven { url = uri("https://shiaho777.github.io/LogSleuth/maven/") }
 Add the SDK to your app module’s dependencies.
 
 ```kotlin
-implementation("io.github.shiaho777.logsleuth:logsleuth-sdk:0.4.4")
+implementation("io.github.shiaho777.logsleuth:logsleuth-sdk:0.5.0")
 ```
 
 The Maven archive is also available on [GitHub Releases](https://github.com/shiaho777/LogSleuth/releases/latest). See the [sample app](sample/) for a complete integration.
